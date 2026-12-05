@@ -1,0 +1,9 @@
+{
+  "maps": {
+    "windSea": "runtime/fleet/wind-sea.webp",
+    "sky": "runtime/fleet/sky.webp",
+    "ripples": "runtime/fleet/ripples.webp"
+  },
+  "shipWash": "runtime/fleet/exhibit/shipWash.png",
+  "breakerRibbons": "runtime/fleet/exhibit/breakerRibbons.png"
+}

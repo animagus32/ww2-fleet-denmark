@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101718">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./lib/denmark-strait.css">
+    <title>丹麦海峡海战 · 交战回放</title>
+    <link rel="stylesheet" href="lib/i18n/language.css">
+    <script type="module" src="lib/i18n/page.mjs"></script>
+</head>
+<body>
+    <header class="masthead">
+        <span class="mast-brand"><span class="compass-mark" aria-hidden="true"></span> 北大西洋海战档案</span>
+        <span class="mast-date">1941.05.24</span>
+        <div class="mast-actions"><button type="button" class="language-switch" data-language-switch lang="en" aria-label="Switch to English" hidden>English</button><a href="denmark-fleet.html">舰队展览 ↗</a><button type="button" id="sources-open">交战史料</button></div>
+    </header>
+
+    <main>
+        <section class="lead" aria-labelledby="title">
+            <div>
+                <h1 id="title">丹麦海峡海战</h1>
+                <p>Battle of the Denmark Strait</p>
+            </div>
+            <p class="lead-meta">1941 年 5 月 24 日<br>格陵兰与冰岛之间</p>
+        </section>
+
+        <div class="layout">
+            <section class="viewer" aria-label="交战场景与时间轴">
+                <div class="viewport" id="viewport">
+                    <canvas id="sea" aria-label="丹麦海峡三维海面"></canvas>
+                    <canvas id="chart" role="img" aria-label="四艘军舰的示意航迹" hidden></canvas>
+                    <div class="ship-labels" aria-hidden="true"></div>
+                    <div class="view-top">
+                        <div class="view-switch" role="group" aria-label="展示方式">
+                            <button type="button" id="scene-view" aria-pressed="true">三维海面</button>
+                            <button type="button" id="chart-view" aria-pressed="false">示意海图</button>
+                        </div>
+                        <div class="view-tools">
+                        <button type="button" id="battle-sound" aria-pressed="true" aria-label="战斗音效" title="静音">声音 开</button>
+                        <button type="button" class="fullscreen" id="fullscreen" aria-label="全屏展示" title="全屏展示">
+                            <span aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                        </button>
+                        </div>
+                    </div>
+                    <noscript><p class="view-status">启用 JavaScript 后可查看海面与海图。</p></noscript>
+                    <p class="view-status" id="view-status" role="status">正在加载三维舰队…</p>
+                    <div class="view-caption">
+                        <p><span class="caption-dot" aria-hidden="true"></span><span id="view-name">舰队全景</span></p>
+                        <span id="view-hint">拖动转向 · 滚动缩放</span>
+                    </div>
+                </div>
+                <div class="camera-strip" role="group" aria-label="观察机位">
+                    <button type="button" data-camera="overview" aria-pressed="true">舰队全景</button>
+                    <button type="button" data-camera="wales" aria-pressed="false">威尔士亲王甲板</button>
+                    <button type="button" data-camera="eugen" aria-pressed="false">欧根亲王甲板</button>
+                    <button type="button" data-camera="guns" aria-pressed="false">主炮近景</button>
+                </div>
+                <div class="timeline">
+                    <button type="button" class="play" id="play" aria-label="播放" title="播放"><span aria-hidden="true"></span></button>
+                    <div class="timeline-content">
+                        <div class="timeline-head"><label for="progress">交战时间轴</label><button id="speed" type="button" title="切换回放速度">1×</button><output id="clock" for="progress">05:50</output></div>
+                        <input id="progress" type="range" min="0" max="14" step="0.01" value="0" aria-valuetext="05:50">
+                        <div class="chapters" id="chapters" aria-label="历史节点"></div>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="sidebar" aria-label="战况与双方舰艇">
+                <section class="log" aria-labelledby="event-title" aria-live="polite">
+                    <p class="panel-heading">战况记录</p>
+                    <time id="event-time">05:50</time>
+                    <h2 id="event-title">海峡相遇</h2>
+                    <p id="event-text">胡德与威尔士亲王在清晨接近德舰。两支纵队中，胡德与欧根亲王各自领航。</p>
+                </section>
+                <section class="roster" aria-labelledby="roster-title">
+                    <h2 class="panel-heading" id="roster-title">参战舰艇</h2>
+                    <div class="roster-group">
+                        <h3>英国皇家海军</h3>
+                        <button type="button" data-ship="hood"><span>胡德</span><small>战列巡洋舰</small></button>
+                        <button type="button" data-ship="wales"><span>威尔士亲王</span><small>战列舰</small></button>
+                    </div>
+                    <div class="roster-group german">
+                        <h3>德国海军</h3>
+                        <button type="button" data-ship="eugen"><span>欧根亲王</span><small>重巡洋舰</small></button>
+                        <button type="button" data-ship="bismarck"><span>俾斯麦</span><small>战列舰</small></button>
+                    </div>
+                    <a class="inspect-link" id="inspect" href="denmark-fleet.html">近看舰队模型 ↗</a>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <dialog id="sources" aria-labelledby="sources-title">
+        <form method="dialog"><button type="submit" aria-label="关闭史料">×</button></form>
+        <h2 id="sources-title">史料与模型</h2>
+        <p>场景采用压缩的舰距和时间。海图为示意，舰体按各舰主要外形特征建模。各轮齐射、炮塔转角、炮管仰角、后坐幅度、炮弹轨迹和飞行时长按展示尺度编排。海况、灯光与声音为场景重建。日志给出约略时刻，各记录的时标略有差异。</p>
+        <ul>
+            <li><a href="https://www.hmshood.org.uk/history/denmarkstrait/pofw_maps.htm" target="_blank" rel="noopener">威尔士亲王号航迹图 · 英国国家档案馆</a></li>
+            <li><a href="https://hmshood.org.uk/photos/miscellaneous/miscship.htm" target="_blank" rel="noopener">威尔士亲王甲板上的胡德号 · 1941 年 5 月 23 日</a></li>
+            <li><a href="https://hmshood.org.uk/history/denmarkstrait/film.htm" target="_blank" rel="noopener">欧根亲王号实拍影片 · 交战片段 05:40–07:19</a></li>
+            <li><a href="https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/NH-69000/NH-69731.html" target="_blank" rel="noopener">交战后烟柱 · 美国海军档案 NH 69731</a></li>
+            <li><a href="https://www.hmshood.org.uk/reference/official/adm116/adm116-4351_to59.htm" target="_blank" rel="noopener">胡德号沉没调查报告 · ADM 116/4351</a></li>
+        </ul>
+    </dialog>
+    <audio id="battle-sea" loop preload="none" src="runtime/denmark/sea.mp3"></audio>
+    <script type="module" src="./lib/denmark-strait.mjs"></script>
+</body>
+</html>
