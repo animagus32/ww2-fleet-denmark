@@ -4,17 +4,24 @@ The Denmark Strait, 24 May 1941: a model exhibit of Hood, Prince of Wales, Prinz
 
 **English** | [中文](README.zh-CN.md)
 
-Repository: <https://github.com/animagus32/ww2-fleet-denmark> ·
-Live site: <https://animagus32.github.io/ww2-fleet-denmark/>
+[![Play Now](https://img.shields.io/badge/Play_Now-Live_Demo-2ea44f?style=for-the-badge)](https://animagus32.github.io/ww2-fleet-denmark/denmark-strait.html) [![Offline HTML](https://img.shields.io/badge/Download-Offline_HTML-1f6feb?style=for-the-badge)](https://github.com/animagus32/ww2-fleet-denmark/releases/latest) [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
-WWII Fleets · Denmark Strait is a standalone repository of the WWII Fleets project. It shares one browser kernel with the other scenes — see [ww2-fleet-core](https://github.com/animagus32/ww2-fleet-core).
+[![WWII Fleets · Denmark Strait](runtime/denmark/cover.webp)](https://animagus32.github.io/ww2-fleet-denmark/denmark-strait.html)
 
-## Pages
+WWII Fleets · Denmark Strait is a standalone repository in the [WWII Fleets & Tank Battle](https://github.com/animagus32/ww2-fleet-core) series. It shares the core runtime, i18n, and loader modules while running independently.
+
+## Highlights
+
+- Four warships (HMS Hood, HMS Prince of Wales, Prinz Eugen, Bismarck) plus Walrus and Arado seaplanes with archival photo comparisons
+- Timeline-synced May 24, 1941 battle replay with 3D sea, shipboard gun-director cameras, schematic chart, and salvo audio cues
+- Exportable linked offline HTML exhibits (`make denmark-fleet`)
+
+## Play & explore online
 
 | Page | Contents |
 | --- | --- |
-| [Denmark Strait Fleet Exhibit](denmark-fleet.html) | Ships, seaplanes and archival photographs |
-| [Denmark Strait Battle Replay](denmark-strait.html) | Chart, shipboard views and historical timeline |
+| [**Denmark Strait Fleet Exhibit**](https://animagus32.github.io/ww2-fleet-denmark/denmark-fleet.html) | Ships, seaplanes and archival photographs |
+| [**Denmark Strait Battle Replay**](https://animagus32.github.io/ww2-fleet-denmark/denmark-strait.html) | Chart, shipboard views and historical timeline |
 
 ## Running locally
 
@@ -31,14 +38,13 @@ This repository does not provide a large-model decision endpoint; the pages only
 
 ## Offline exhibits
 
-The offline exhibits pack the page, the models, the textures and the audio into a single HTML file that opens straight from the browser. This repository ships the following offline exhibits: `denmark-fleet.html`, `denmark-strait.html`.
+The offline exhibits pack the page, 3D models, textures, and audio into a standalone HTML file that opens straight from disk: `denmark-fleet.html`, `denmark-strait.html`.
 
 ```sh
-denmark-fleet: ## 导出丹麦海峡离线展览和回放
-	$(PYTHON) tools/export_denmark.py
+make denmark-fleet
 ```
 
-Every exhibit is also distributed as a GitHub Release attachment. The Blender projects are not part of the release; the rebuild commands live in the modelling notes under [tools/blender/](tools/blender/).
+Pre-built offline files are available on the [GitHub Releases](https://github.com/animagus32/ww2-fleet-denmark/releases/latest) page. Blender source projects are excluded from releases; rebuild commands live in [tools/blender/](tools/blender/).
 
 ## Development and modelling
 
@@ -48,12 +54,12 @@ make check
 
 This runs the Python and Node.js tests and checks the working diff for whitespace problems.
 
-- Page logic, exhibits and replays, the WebGL scenes and the bilingual interface. [lib/](lib/)
-- The GLB models, textures, audio and third-party runtime libraries the pages read. [runtime/](runtime/)
-- The offline export scripts, the Blender sources and the modelling notes. [tools/](tools/)
-- The Node tests for battles, scenes and replays, and the Python service and export checks. [tests/](tests/)
+- Page logic, exhibits and replays, the WebGL scenes and the bilingual interface: [lib/](lib/)
+- The GLB models, textures, audio and third-party runtime libraries the pages read: [runtime/](runtime/)
+- The offline export scripts, the Blender sources and the modelling notes: [tools/](tools/)
+- The Node tests for battles, scenes and replays, and the Python service and export checks: [tests/](tests/)
 
-The modelling notes record the archival basis, the reconstruction choices and the rebuild commands. The native Blender projects (`.blend`) are large and are not published with the repository; they can be rebuilt from the sources. Running the pages and exporting the offline exhibits uses the assets under `runtime/`.
+The modelling notes record the archival basis, the reconstruction choices and the rebuild commands. Native Blender projects (`.blend`) are large and are not published with the repository; they can be rebuilt from the sources. Running the pages and exporting the offline exhibits uses the assets under `runtime/`.
 
 ## Modelling notes
 
@@ -64,16 +70,24 @@ The modelling notes record the archival basis, the reconstruction choices and th
 
 ## Kernel snapshot
 
-This repository carries a snapshot of [ww2-fleet-core](https://github.com/animagus32/ww2-fleet-core): 717c814e54983afa974be9ee99b6d2c6df15d429. The kernel files sit at **the same relative paths**, so module references and asset manifests need no rewriting.
+This repository carries a snapshot of [ww2-fleet-core](https://github.com/animagus32/ww2-fleet-core): `d2c69e85b329d0a6054b8c3f5fd6d2c208610e79`. The kernel files sit at **the same relative paths**, so module references and asset manifests need no rewriting.
 
 - Snapshot manifest: [vendor/core-manifest.json](vendor/core-manifest.json) (per-file sha256)
-- Shared sea textures: `runtime/fleet/`; the third-party runtime and its licences: `runtime/vendor/`
+- Shared sea textures: `runtime/fleet/`; third-party runtime and licences: `runtime/vendor/`
 
-Change the kernel in the project workspace and re-materialise this repository; do not edit the snapshot files here.
+Change the kernel in the source workspace and re-materialise this repository; do not edit snapshot files here.
+
+## Explore the series
+
+| Repository | Contents | Live site |
+| --- | --- | --- |
+| [ww2-fleet-core](https://github.com/animagus32/ww2-fleet-core) | The browser kernel shared by the WWII fleet and land exhibitions: i18n, the Three.js runtime, model and sea loading, audio and projection helpers, shared sea textures and the modelling method. | [Live Site](https://animagus32.github.io/ww2-fleet-core/) |
+| [ww2-fleet-midway](https://github.com/animagus32/ww2-fleet-midway) | Midway, June 1942: a three-dimensional exhibit of Akagi and Yorktown, carrier aircraft and flight deck operations, plus a replayable single-player fleet duel. | [Live Site](https://animagus32.github.io/ww2-fleet-midway/) |
+| [ww2-fleet-yamato](https://github.com/animagus32/ww2-fleet-yamato) | Yamato as she was in April 1945: close views of the bridge, forward deck, stern and waterline, a side-by-side comparison with Haruna at the same scale, and a version merged from two source models. | [Live Site](https://animagus32.github.io/ww2-fleet-yamato/) |
+| [ww2-tank-battle](https://github.com/animagus32/ww2-tank-battle) | Playable 3D WWII tank battle in the browser: 10 tanks across 4 nations (US/DE/SU/IT), 2 switchable Normandy battlefields, real-engine Web Audio synthesis, a 10-tank 3D exhibit, and a 54-second orchard encounter. | [Live Site](https://animagus32.github.io/ww2-tank-battle/) |
 
 ## Sources, credits and licence
 
 The exhibit pages and the matching Blender notes list the photographs, models and reference material they rely on. When reusing third-party assets, follow the licence and attribution of the original work. The original code in this repository is MIT licensed — see [LICENSE](LICENSE); third-party assets keep their own terms.
 
-- The browser runtime licences ship with the library files. [Three.js](runtime/vendor/three.LICENSE) · [meshoptimizer](runtime/vendor/meshoptimizer.LICENSE)
-- Reference model credits and download sources: [参考模型/](参考模型/) (the folder name is kept from the source project).
+- The browser runtime licences ship with the library files: [Three.js](runtime/vendor/three.LICENSE) · [meshoptimizer](runtime/vendor/meshoptimizer.LICENSE)
