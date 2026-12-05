@@ -55,9 +55,15 @@ make check
 
 建模说明记录史料依据、复原取舍和重建命令。原生 Blender 工程（`.blend`）体积较大，不随仓库发布；按各目录的建模说明可从源码重建。运行网页和导出离线展品使用 `runtime/` 内的资产。
 
+## 建模说明
+
+| 文档 | English | 中文 |
+| --- | --- | --- |
+| 丹麦海峡 · 参战舰艇建模说明 | [English](tools/blender/denmark/README.md) | [中文](tools/blender/denmark/README.zh-CN.md) |
+
 ## 内核快照
 
-本仓库携带 [ww2-fleet-core](https://github.com/animagus32/ww2-fleet-core) 的内核快照：1dfe90a53e50abfacf8feedac3eb2ece505462c5。内核文件按**相同相对路径**存放，因此模块引用与资源清单无需改写。
+本仓库携带 [ww2-fleet-core](https://github.com/animagus32/ww2-fleet-core) 的内核快照：02bac758f1675c0d62cd7b0ba7029ab3e7454a1a。内核文件按**相同相对路径**存放，因此模块引用与资源清单无需改写。
 
 - 快照清单：[vendor/core-manifest.json](vendor/core-manifest.json)（逐文件 sha256）
 - 共享海面贴图：`runtime/fleet/`；第三方运行库与其许可证：`runtime/vendor/`
