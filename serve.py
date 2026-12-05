@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 DEFAULT_PORT = 8023
 MAX_REQUEST_BYTES = 32_768
-PAGES = {'denmark-fleet.html', 'denmark-strait.html'}
+PAGES = {'denmark-strait.html', 'denmark-fleet.html'}
 
 
 class FleetHandler(SimpleHTTPRequestHandler):
