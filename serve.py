@@ -13,7 +13,7 @@ import threading
 ROOT = Path(__file__).resolve().parent
 DEFAULT_PORT = 8023
 MAX_REQUEST_BYTES = 32_768
-PAGES = {'denmark-strait.html', 'denmark-fleet.html'}
+PAGES = {'denmark-fleet.html', 'denmark-strait.html'}
 GZIP_EXTENSIONS = {".html", ".css", ".js", ".mjs", ".json", ".svg", ".txt"}
 GZIP_MIN_BYTES = 1024
 _GZIP_LOCK = threading.Lock()
