@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111c20"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="./lib/denmark-gallery.css">
+<title>丹麦海峡舰队 · 三维展览</title>
+<link rel="stylesheet" href="lib/i18n/language.css">
+    <script type="module" src="lib/i18n/page.mjs"></script>
+</head><body>
+<header><div class="identity"><b>丹麦海峡舰队</b><span>DENMARK STRAIT</span></div>
+<nav aria-label="场景导航"><button type="button" class="language-switch" data-language-switch lang="en" aria-label="Switch to English" hidden>English</button><button id="home" hidden>壁纸</button><button id="info">模型资料</button><a href="denmark-strait.html">进入战斗页 ↗</a></nav></header>
+<main>
+<section id="stage" aria-label="舰队三维展览">
+ <img id="cover" src="runtime/denmark/cover.webp" alt="北大西洋暮色中的胡德号三维重建">
+ <canvas id="gallery" hidden tabindex="0" aria-label="三维藏品，可拖动旋转，滚轮或双指缩放"></canvas>
+ <div id="intro"><p>北大西洋　／　1941.05.24</p><h1>海峡晨影</h1><div class="sub">胡德与俾斯麦最后一次相遇</div><button id="enter">浏览三维模型　→</button></div>
+ <div id="gallery-ui" hidden>
+  <div class="topbar"><label>观察位置 <select id="lens"></select></label><select id="partSelect" aria-label="部件检查" hidden></select><input id="partTravel" type="range" min="0" max="1000" step="1" aria-label="部件行程" hidden><label id="traverse-control" hidden>炮塔转角 <input id="traverse" type="range" min="-28" max="28" step="1" value="0"><output id="traverse-angle" for="traverse">0°</output></label><label id="elevation-control" hidden>炮管仰角 <input id="elevation" type="range" min="-3" max="22" step="1" value="1"><output id="elevation-angle" for="elevation">1°</output></label><div class="lights"><button id="light" aria-pressed="false">黄昏</button><button id="water" aria-pressed="true">海面</button><button id="expand" aria-label="全屏">全屏</button></div></div>
+  <div class="foot"><div class="caption"><p id="english"></p><h2 id="name"></h2><div id="note"></div><output id="trial-result" hidden></output></div>
+  <div class="tools"><button id="fire" type="button" title="发射舰艏主炮，也可直接点击模型上的主炮塔或炮管" hidden>主炮发射</button><button id="motion" aria-pressed="true">暂停</button><button id="orbit" aria-pressed="false">环绕</button><button id="sound" aria-pressed="false">环境声</button><button id="out" aria-label="缩小">−</button><button id="in" aria-label="放大">＋</button></div></div>
+ </div>
+ <output id="loading" hidden>正在打开模型…</output>
+</section>
+<section class="drawer" aria-label="舰艇与水上机"><div class="drawer-heading"><h2>舰队藏品</h2><span>四艘军舰 · 两型水上机</span></div><div id="cards"></div></section>
+</main>
+<dialog id="archive"><div class="dialog-head"><h2>模型资料</h2><form method="dialog"><button>关闭</button></form></div><p>以 1941 年 5 月的主要外形为基准。档案照片的年代见图注。水手站位、船体锈痕、光线及弹射架上的停机姿态为展示编排。飞行机位演示两种水上机的外形。</p><div id="sheets"></div></dialog>
+<audio id="ambient" loop preload="none" src="runtime/denmark/sea.mp3"></audio>
+<audio id="motor" loop preload="none" src="runtime/fleet/exhibit/soundscape-propeller.wav"></audio>
+<script type="module" src="./lib/denmark-gallery.mjs"></script>
+</body></html>
+
